@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Companion</title>
+  <style>
+    body { font-family: Arial; background:#0f172a; color:white; padding:20px; }
+    h1 { text-align:center; }
+    .grid { display:grid; grid-template-columns: repeat(7, 1fr); gap:5px; margin-top:20px; }
+    .day { height:50px; background:#1e293b; border-radius:5px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .completed { background:#22c55e; }
+    textarea { width:100%; margin-top:10px; height:80px; }
+    button { margin-top:10px; padding:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>Daily Companion</h1>
+
+  <h3>Today's Focus</h3>
+  <label><input type="checkbox" id="learning"> Learning</label><br>
+  <label><input type="checkbox" id="workout"> Workout</label><br>
+  <label><input type="checkbox" id="explore"> Explore</label><br>
+  <label><input type="checkbox" id="planning"> Planning</label><br>
+  <label><input type="checkbox" id="joy"> Enjoy</label><br>
+
+  <textarea id="notes" placeholder="What did you do today..."></textarea>
+  <button onclick="saveDay()">Save Day</button>
+
+  <h3>Streak Board</h3>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem('tracker')) || {};
+
+    function buildGrid() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 30; i++) {
+        let div = document.createElement('div');
+        div.className = 'day';
+        if (data[i]) div.classList.add('completed');
+        div.innerText = i;
+        grid.appendChild(div);
+      }
+    }
+
+    function saveDay() {
+      let today = new Date().getDate();
+      data[today] = {
+        learning: document.getElementById('learning').checked,
+        workout: document.getElementById('workout').checked,
+        explore: document.getElementById('explore').checked,
+        planning: document.getElementById('planning').checked,
+        joy: document.getElementById('joy').checked,
+        notes: document.getElementById('notes').value
+      };
+      localStorage.setItem('tracker', JSON.stringify(data));
+      buildGrid();
+    }
+
+    buildGrid();
+  </script>
+</body>
+</html>
